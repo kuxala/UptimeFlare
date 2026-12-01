@@ -26,6 +26,8 @@ const workerConfig: WorkerConfig = {
       name: 'militaryspend.org',
       method: 'GET',
       target: 'https://militaryspend.org',
+      // must be the prerendered page itself, not the SPA fallback
+      responseKeyword: 'rel="canonical" href="https://militaryspend.org"',
       statusPageLink: 'https://militaryspend.org',
       expectedCodes: [200],
       timeout: 10000,
@@ -38,6 +40,8 @@ const workerConfig: WorkerConfig = {
       name: 'Data explorer (/data)',
       method: 'GET',
       target: 'https://militaryspend.org/data',
+      // must be the prerendered page itself, not the SPA fallback
+      responseKeyword: 'rel="canonical" href="https://militaryspend.org/data"',
       statusPageLink: 'https://militaryspend.org/data',
       expectedCodes: [200],
       timeout: 10000,
@@ -50,6 +54,8 @@ const workerConfig: WorkerConfig = {
       name: 'Conflict API',
       method: 'GET',
       target: 'https://militaryspend.org/api/conflict',
+      // API returns 200 with an `error` field when upstream fails
+      responseForbiddenKeyword: '"error":',
       statusPageLink: 'https://militaryspend.org/api/conflict',
       expectedCodes: [200],
       timeout: 20000,
@@ -62,6 +68,8 @@ const workerConfig: WorkerConfig = {
       name: 'Aircraft API',
       method: 'GET',
       target: 'https://militaryspend.org/api/aircraft',
+      // API returns 200 with an `error` field when upstream fails
+      responseForbiddenKeyword: '"error":',
       statusPageLink: 'https://militaryspend.org/api/aircraft',
       expectedCodes: [200],
       timeout: 20000,
@@ -74,6 +82,8 @@ const workerConfig: WorkerConfig = {
       name: 'US–Iran War',
       method: 'GET',
       target: 'https://militaryspend.org/us-iran-war',
+      // must be the prerendered page itself, not the SPA fallback
+      responseKeyword: 'rel="canonical" href="https://militaryspend.org/us-iran-war"',
       statusPageLink: 'https://militaryspend.org/us-iran-war',
       expectedCodes: [200],
       timeout: 10000,
@@ -86,6 +96,8 @@ const workerConfig: WorkerConfig = {
       name: 'Iran ceasefire status',
       method: 'GET',
       target: 'https://militaryspend.org/iran-ceasefire-status',
+      // must be the prerendered page itself, not the SPA fallback
+      responseKeyword: 'rel="canonical" href="https://militaryspend.org/iran-ceasefire-status"',
       statusPageLink: 'https://militaryspend.org/iran-ceasefire-status',
       expectedCodes: [200],
       timeout: 10000,
@@ -98,6 +110,8 @@ const workerConfig: WorkerConfig = {
       name: 'Iran war casualties',
       method: 'GET',
       target: 'https://militaryspend.org/iran-war-casualties',
+      // must be the prerendered page itself, not the SPA fallback
+      responseKeyword: 'rel="canonical" href="https://militaryspend.org/iran-war-casualties"',
       statusPageLink: 'https://militaryspend.org/iran-war-casualties',
       expectedCodes: [200],
       timeout: 10000,
@@ -110,6 +124,8 @@ const workerConfig: WorkerConfig = {
       name: 'US–Iran war news',
       method: 'GET',
       target: 'https://militaryspend.org/us-iran-war-news',
+      // must be the prerendered page itself, not the SPA fallback
+      responseKeyword: 'rel="canonical" href="https://militaryspend.org/us-iran-war-news"',
       statusPageLink: 'https://militaryspend.org/us-iran-war-news',
       expectedCodes: [200],
       timeout: 10000,
@@ -122,6 +138,8 @@ const workerConfig: WorkerConfig = {
       name: 'Iran war timeline',
       method: 'GET',
       target: 'https://militaryspend.org/iran-war-timeline',
+      // must be the prerendered page itself, not the SPA fallback
+      responseKeyword: 'rel="canonical" href="https://militaryspend.org/iran-war-timeline"',
       statusPageLink: 'https://militaryspend.org/iran-war-timeline',
       expectedCodes: [200],
       timeout: 10000,
