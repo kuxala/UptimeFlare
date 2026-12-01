@@ -1,10 +1,11 @@
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
-import { Center, Container, Title, Collapse, Button, Box } from '@mantine/core'
-import { IconCircleCheck, IconAlertCircle, IconPlus, IconMinus } from '@tabler/icons-react'
+import { Collapse } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import MaintenanceAlert from './MaintenanceAlert'
-import { pageConfig } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
+import classes from '@/styles/StatusPage.module.css'
+
+type BannerStatus = 'none' | 'major' | 'operational' | 'partial'
 
 function useWindowVisibility() {
   const [isVisible, setIsVisible] = useState(true)
@@ -26,18 +27,17 @@ export default function OverallStatus({
   monitors: MonitorTarget[]
 }) {
   const { t } = useTranslation('common')
-  let group = pageConfig.group
-  let groupedMonitor = (group && Object.keys(group).length > 0) || false
-
   let statusString = ''
-  let icon = <IconAlertCircle style={{ width: 64, height: 64, color: '#b91c1c' }} />
+  let bannerStatus: BannerStatus = 'partial'
   if (state.overallUp === 0 && state.overallDown === 0) {
     statusString = t('No data yet')
+    bannerStatus = 'none'
   } else if (state.overallUp === 0) {
     statusString = t('All systems not operational')
+    bannerStatus = 'major'
   } else if (state.overallDown === 0) {
     statusString = t('All systems operational')
-    icon = <IconCircleCheck style={{ width: 64, height: 64, color: '#059669' }} />
+    bannerStatus = 'operational'
   } else {
     statusString = t('Some systems not operational', {
       down: state.overallDown,
@@ -86,39 +86,30 @@ export default function OverallStatus({
     }))
 
   return (
-    <Container size="md" mt="xl">
-      <Center>{icon}</Center>
-      <Title mt="sm" style={{ textAlign: 'center' }} order={1}>
+    <div className={classes.container}>
+      <div className={classes.banner} data-status={bannerStatus}>
         {statusString}
-      </Title>
-      <Title mt="sm" style={{ textAlign: 'center', color: '#70778c' }} order={5}>
+      </div>
+      <div className={classes.meta}>
         {t('Last updated on', {
           date: new Date(state.lastUpdate * 1000).toLocaleString(),
           seconds: currentTime - state.lastUpdate,
         })}
-      </Title>
+      </div>
 
       {/* Upcoming Maintenance */}
       {upcomingMaintenances.length > 0 && (
         <>
-          <Title mt="4px" style={{ textAlign: 'center', color: '#70778c' }} order={5}>
+          <div className={classes.meta}>
             {t('upcoming maintenance', { count: upcomingMaintenances.length })}{' '}
-            <span
-              style={{ textDecoration: 'underline', cursor: 'pointer' }}
-              onClick={() => setExpandUpcoming(!expandUpcoming)}
-            >
+            <span className={classes.metaLink} onClick={() => setExpandUpcoming(!expandUpcoming)}>
               {expandUpcoming ? t('Hide') : t('Show')}
             </span>
-          </Title>
+          </div>
 
           <Collapse in={expandUpcoming}>
             {upcomingMaintenances.map((maintenance, idx) => (
-              <MaintenanceAlert
-                key={`upcoming-${idx}`}
-                maintenance={maintenance}
-                style={{ maxWidth: groupedMonitor ? '897px' : '865px' }}
-                upcoming
-              />
+              <MaintenanceAlert key={`upcoming-${idx}`} maintenance={maintenance} upcoming />
             ))}
           </Collapse>
         </>
@@ -126,12 +117,8 @@ export default function OverallStatus({
 
       {/* Active Maintenance */}
       {activeMaintenances.map((maintenance, idx) => (
-        <MaintenanceAlert
-          key={`active-${idx}`}
-          maintenance={maintenance}
-          style={{ maxWidth: groupedMonitor ? '897px' : '865px' }}
-        />
+        <MaintenanceAlert key={`active-${idx}`} maintenance={maintenance} />
       ))}
-    </Container>
+    </div>
   )
 }

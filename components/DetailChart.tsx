@@ -44,8 +44,8 @@ export default function DetailChart({
     datasets: [
       {
         data: latencyData,
-        borderColor: 'rgb(112, 119, 140)',
-        borderWidth: 2,
+        borderColor: '#b5b2aa',
+        borderWidth: 1.5,
         radius: 0,
         cubicInterpolationMode: 'monotone' as const,
         tension: 0.4,
@@ -80,6 +80,8 @@ export default function DetailChart({
         display: true,
         text: t('Response times'),
         align: 'start' as const,
+        color: '#8a8780',
+        font: { weight: 'normal' as const, size: 12 },
       },
     },
     scales: {
@@ -89,13 +91,19 @@ export default function DetailChart({
           source: 'auto' as const,
           maxRotation: 0,
           autoSkip: true,
+          color: '#8a8780',
         },
+        grid: { color: '#ecebe6' },
+      },
+      y: {
+        ticks: { color: '#8a8780' },
+        grid: { color: '#ecebe6' },
       },
     },
   }
 
   return (
-    <div style={{ height: '150px' }}>
+    <div style={{ height: '120px' }}>
       <Line options={options} data={data} />
     </div>
   )

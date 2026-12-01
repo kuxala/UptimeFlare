@@ -1,33 +1,104 @@
 .header {
-  height: rem(56px);
-  margin-bottom: rem(100px);
-  background-color: var(--mantine-color-body);
-  border-bottom: rem(1px) solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+  margin-bottom: rem(32px);
 }
 
 .inner {
-  height: rem(56px);
+  max-width: rem(1200px);
+  margin: 0 auto;
+  padding: rem(32px) rem(40px) 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: rem(16px);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding: rem(24px) rem(16px) 0;
+    flex-wrap: wrap;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: rem(12px);
+  min-width: 0;
+  text-decoration: none;
+  color: var(--sp-text);
+}
+
+.mark {
+  flex: none;
+  width: rem(26px);
+  height: rem(26px);
+  color: var(--sp-primary);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    width: rem(22px);
+    height: rem(22px);
+  }
+}
+
+.logoImage {
+  flex: none;
+  height: rem(36px);
+  width: auto;
+}
+
+.title {
+  margin: 0;
+  font-size: rem(30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--sp-text);
+  overflow-wrap: break-word;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    font-size: rem(22px);
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: rem(4px) rem(16px);
 }
 
 .link {
-  display: block;
   line-height: 1;
-  padding: rem(8px) rem(12px);
-  border-radius: var(--mantine-radius-sm);
   text-decoration: none;
-  color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
-  font-size: var(--mantine-font-size-sm);
+  color: var(--sp-muted);
+  font-size: rem(14px);
   font-weight: 500;
+  white-space: nowrap;
 
   @mixin hover {
-    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+    color: var(--sp-text);
+  }
+}
+
+.button {
+  display: inline-block;
+  line-height: 1;
+  padding: rem(14px) rem(20px);
+  border-radius: rem(4px);
+  background-color: var(--sp-brick);
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: rem(12px);
+  font-weight: 600;
+  white-space: nowrap;
+
+  @mixin hover {
+    background-color: var(--sp-brick-800);
   }
 
-  [data-mantine-color-scheme] &[data-active] {
-    background-color: var(--mantine-color-blue-filled);
-    color: var(--mantine-color-white);
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding: rem(10px) rem(12px);
+    font-size: rem(11px);
   }
 }

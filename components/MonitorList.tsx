@@ -1,9 +1,11 @@
 import { MonitorState, MonitorTarget } from '@/types/config'
-import { Accordion, Card, Center, Text } from '@mantine/core'
+import { Accordion } from '@mantine/core'
 import MonitorDetail from './MonitorDetail'
 import { pageConfig } from '@/uptime.config'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import classes from '@/styles/StatusPage.module.css'
+import { useVisibleDays } from './DetailBar'
 
 function countDownCount(state: MonitorState, ids: string[]) {
   let downCount = 0
@@ -22,11 +24,11 @@ function countDownCount(state: MonitorState, ids: string[]) {
 function getStatusTextColor(state: MonitorState, ids: string[]) {
   let downCount = countDownCount(state, ids)
   if (downCount === 0) {
-    return '#059669'
+    return 'var(--sp-status-green)'
   } else if (downCount === ids.length) {
-    return '#df484a'
+    return 'var(--sp-brick)'
   } else {
-    return '#f29030'
+    return 'var(--sp-amber)'
   }
 }
 
@@ -38,6 +40,7 @@ export default function MonitorList({
   state: MonitorState
 }) {
   const { t } = useTranslation('common')
+  const visibleDays = useVisibleDays()
   const group = pageConfig.group
   const groupedMonitor = group && Object.keys(group).length > 0
   let content
@@ -58,33 +61,30 @@ export default function MonitorList({
       <Accordion
         multiple
         defaultValue={Object.keys(group)}
-        variant="contained"
+        variant="default"
+        chevronPosition="left"
+        classNames={{
+          item: classes.groupItem,
+          control: classes.groupControl,
+          label: classes.groupLabel,
+          content: classes.groupContent,
+          panel: classes.groupPanel,
+        }}
         value={expandedGroups}
         onChange={(values) => setExpandedGroups(values)}
       >
         {Object.keys(group).map((groupName) => (
           <Accordion.Item key={groupName} value={groupName}>
             <Accordion.Control>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  width: '100%',
-                  alignItems: 'center',
-                }}
-              >
+              <div className={classes.groupTitle}>
                 <div>{groupName}</div>
-                <Text
-                  fw={500}
-                  style={{
-                    display: 'inline',
-                    paddingRight: '5px',
-                    color: getStatusTextColor(state, group[groupName]),
-                  }}
+                <span
+                  className={classes.status}
+                  style={{ color: getStatusTextColor(state, group[groupName]) }}
                 >
                   {group[groupName].length - countDownCount(state, group[groupName])}/
                   {group[groupName].length} {t('Operational')}
-                </Text>
+                </span>
               </div>
             </Accordion.Control>
             <Accordion.Panel>
@@ -92,10 +92,8 @@ export default function MonitorList({
                 .filter((monitor) => group[groupName].includes(monitor.id))
                 .sort((a, b) => group[groupName].indexOf(a.id) - group[groupName].indexOf(b.id))
                 .map((monitor) => (
-                  <div key={monitor.id}>
-                    <Card.Section ml="xs" mr="xs">
-                      <MonitorDetail monitor={monitor} state={state} />
-                    </Card.Section>
+                  <div key={monitor.id} className={classes.row}>
+                    <MonitorDetail monitor={monitor} state={state} />
                   </div>
                 ))}
             </Accordion.Panel>
@@ -106,28 +104,21 @@ export default function MonitorList({
   } else {
     // Ungrouped monitors
     content = monitors.map((monitor) => (
-      <div key={monitor.id}>
-        <Card.Section ml="xs" mr="xs">
-          <MonitorDetail monitor={monitor} state={state} />
-        </Card.Section>
+      <div key={monitor.id} className={classes.row}>
+        <MonitorDetail monitor={monitor} state={state} />
       </div>
     ))
   }
 
   return (
-    <Center>
-      <Card
-        shadow="sm"
-        padding="lg"
-        radius="md"
-        ml="md"
-        mr="md"
-        mt="xl"
-        withBorder={!groupedMonitor}
-        style={{ width: groupedMonitor ? '897px' : '865px' }}
-      >
-        {content}
-      </Card>
-    </Center>
+    <div className={classes.container}>
+      <div className={classes.caption}>
+        {t('Uptime over the past days', {
+          days: visibleDays,
+          defaultValue: 'Uptime over the past {{days}} days.',
+        })}
+      </div>
+      <div className={classes.list}>{content}</div>
+    </div>
   )
 }

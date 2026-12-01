@@ -1,0 +1,32 @@
+:root {
+  /* MilitarySpend.org brand tokens (tailwind.config.js) */
+  --sp-bg: #f8f6f6;
+  --sp-text: #1f2937;
+  --sp-muted: #6b7280;
+  --sp-border: #e5e1e0;
+  --sp-primary: #ec1313;
+  --sp-brick: #a3241d;
+  --sp-brick-700: #85201b;
+  --sp-brick-800: #6b1c18;
+  --sp-green: #4f8f6a;
+  --sp-green-border: #437a5a;
+  --sp-amber: #b8862b;
+  --sp-amber-border: #9c7224;
+  --sp-orange: #c8691c;
+  --sp-grey-bar: #dddddd;
+  --sp-status-green: #4f8f6a;
+}
+
+html,
+body {
+  background-color: var(--sp-bg);
+  color: var(--sp-text);
+}
+
+body {
+  overflow-x: clip;
+}
+
+body {
+  --mantine-color-body: var(--sp-bg);
+}

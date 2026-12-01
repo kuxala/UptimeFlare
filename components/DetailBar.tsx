@@ -1,11 +1,29 @@
 import { MonitorState, MonitorTarget } from '@/types/config'
-import { getColor } from '@/util/color'
-import { Box, Tooltip, Modal } from '@mantine/core'
-import { useResizeObserver } from '@mantine/hooks'
+import { Tooltip, Modal } from '@mantine/core'
+import { useMediaQuery } from '@mantine/hooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import classes from '@/styles/StatusPage.module.css'
 const moment = require('moment')
 require('moment-precise-range-plugin')
+
+// Number of daily bars shown: 90 on desktop, fewer on narrow screens so bars stay legible
+export function useVisibleDays(): number {
+  const isWide = useMediaQuery('(min-width: 48em)', true, { getInitialValueInEffect: false })
+  const isMedium = useMediaQuery('(min-width: 30em)', true, { getInitialValueInEffect: false })
+  if (isWide) return 90
+  if (isMedium) return 60
+  return 30
+}
+
+function getBarColor(percent: string): string {
+  const value = Number(percent)
+  if (Number.isNaN(value)) return 'var(--sp-grey-bar)'
+  if (value >= 99.9) return 'var(--sp-green)'
+  if (value >= 99) return 'var(--sp-amber)'
+  if (value >= 95) return 'var(--sp-orange)'
+  return 'var(--sp-brick)'
+}
 
 export default function DetailBar({
   monitor,
@@ -15,7 +33,7 @@ export default function DetailBar({
   state: MonitorState
 }) {
   const { t } = useTranslation('common')
-  const [barRef, barRect] = useResizeObserver()
+  const visibleDays = useVisibleDays()
   const [modalOpened, setModalOpened] = useState(false)
   const [modalTitle, setModalTitle] = useState('')
   const [modelContent, setModelContent] = useState(<div />)
@@ -25,6 +43,8 @@ export default function DetailBar({
   }
 
   const uptimePercentBars = []
+  let windowMonitorTime = 0
+  let windowDownTime = 0
 
   const currentTime = Math.round(Date.now() / 1000)
   const montiorStartTime = state.incident[monitor.id][0].start[0]
@@ -72,6 +92,11 @@ export default function DetailBar({
       }
     }
 
+    if (i < visibleDays) {
+      windowMonitorTime += dayMonitorTime
+      windowDownTime += dayDownTime
+    }
+
     const dayPercent = (((dayMonitorTime - dayDownTime) / dayMonitorTime) * 100).toPrecision(4)
 
     uptimePercentBars.push(
@@ -102,14 +127,9 @@ export default function DetailBar({
         }
       >
         <div
-          style={{
-            height: '20px',
-            width: '7px',
-            background: getColor(dayPercent, false),
-            borderRadius: '2px',
-            marginLeft: '1px',
-            marginRight: '1px',
-          }}
+          className={classes.bar}
+          style={{ background: getBarColor(dayPercent) }}
+          data-clickable={dayDownTime > 0 || undefined}
           onClick={() => {
             if (dayDownTime > 0) {
               setModalTitle(
@@ -133,6 +153,11 @@ export default function DetailBar({
     )
   }
 
+  const windowPercent =
+    windowMonitorTime > 0
+      ? (((windowMonitorTime - windowDownTime) / windowMonitorTime) * 100).toFixed(2)
+      : null
+
   return (
     <>
       <Modal
@@ -143,18 +168,23 @@ export default function DetailBar({
       >
         {modelContent}
       </Modal>
-      <Box
-        style={{
-          display: 'flex',
-          flexWrap: 'nowrap',
-          marginTop: '10px',
-          marginBottom: '5px',
-        }}
-        visibleFrom="540"
-        ref={barRef}
-      >
-        {uptimePercentBars.slice(Math.floor(Math.max(9 * 90 - barRect.width, 0) / 9), 90)}
-      </Box>
+      <div className={classes.bars}>{uptimePercentBars.slice(90 - visibleDays, 90)}</div>
+      <div className={classes.barLegend}>
+        <span>{t('days ago', { days: visibleDays, defaultValue: '{{days}} days ago' })}</span>
+        <span className={classes.legendLine} />
+        {windowPercent !== null && (
+          <>
+            <span>
+              {t('percent uptime', {
+                percent: windowPercent,
+                defaultValue: '{{percent}} % uptime',
+              })}
+            </span>
+            <span className={classes.legendLine} />
+          </>
+        )}
+        <span>{t('Today', { defaultValue: 'Today' })}</span>
+      </div>
     </>
   )
 }

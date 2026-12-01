@@ -1,0 +1,245 @@
+.container {
+  max-width: rem(1200px);
+  margin: 0 auto;
+  padding: 0 rem(40px);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding: 0 rem(16px);
+  }
+}
+
+/* Overall status banner */
+.banner {
+  border: rem(1px) solid var(--sp-green-border);
+  background-color: var(--sp-green);
+  border-radius: rem(6px);
+  padding: rem(20px) rem(24px);
+  color: #ffffff;
+  font-size: rem(24px);
+  font-weight: 600;
+  line-height: 1.25;
+
+  &[data-status='partial'] {
+    background-color: var(--sp-amber);
+    border-color: var(--sp-amber-border);
+  }
+
+  &[data-status='major'] {
+    background-color: var(--sp-brick);
+    border-color: var(--sp-brick-700);
+  }
+
+  &[data-status='none'] {
+    background-color: #a8a6a0;
+    border-color: #95938d;
+  }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding: rem(16px) rem(16px);
+    font-size: rem(20px);
+  }
+}
+
+.meta {
+  margin-top: rem(12px);
+  color: var(--sp-muted);
+  font-size: rem(13px);
+}
+
+.metaLink {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.caption {
+  margin-top: rem(32px);
+  margin-bottom: rem(8px);
+  text-align: right;
+  color: var(--sp-muted);
+  font-size: rem(14px);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    margin-top: rem(32px);
+  }
+}
+
+/* Monitor list */
+.list {
+  border: rem(1px) solid var(--sp-border);
+  border-radius: rem(4px);
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.row {
+  padding: rem(20px) rem(24px);
+
+  & + & {
+    border-top: rem(1px) solid var(--sp-border);
+  }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding: rem(16px) rem(16px);
+  }
+}
+
+.rowTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: rem(16px);
+}
+
+.name {
+  font-size: rem(18px);
+  font-weight: 600;
+  color: var(--sp-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  & a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  & a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    font-size: rem(17px);
+  }
+}
+
+.status {
+  flex: none;
+  font-size: rem(16px);
+  color: var(--sp-status-green);
+
+  &[data-status='maintenance'] {
+    color: var(--sp-amber);
+  }
+
+  &[data-status='down'] {
+    color: var(--sp-brick);
+  }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    font-size: rem(14px);
+  }
+}
+
+.noData {
+  margin-top: rem(8px);
+  color: var(--sp-muted);
+  font-size: rem(14px);
+}
+
+/* Uptime bars */
+.bars {
+  display: flex;
+  gap: rem(3px);
+  height: rem(32px);
+  margin-top: rem(12px);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    gap: rem(2px);
+    height: rem(28px);
+  }
+}
+
+.bar {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  border-radius: rem(2px);
+  cursor: default;
+
+  &[data-clickable] {
+    cursor: pointer;
+  }
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.barLegend {
+  display: flex;
+  align-items: center;
+  gap: rem(12px);
+  margin-top: rem(6px);
+  color: var(--sp-muted);
+  font-size: rem(13px);
+  white-space: nowrap;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    font-size: rem(12px);
+    gap: rem(8px);
+  }
+}
+
+.legendLine {
+  flex: 1;
+  height: rem(1px);
+  background-color: var(--sp-border);
+}
+
+.chart {
+  margin-top: rem(14px);
+}
+
+/* Group (accordion) */
+.groupTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: rem(18px);
+  font-weight: 600;
+  color: var(--sp-text);
+  gap: rem(16px);
+}
+
+.groupItem {
+  & + & {
+    border-top: rem(1px) solid var(--sp-border);
+  }
+}
+
+.groupControl {
+  padding: rem(4px) rem(24px);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding: rem(10px) rem(8px);
+  }
+}
+
+.groupLabel {
+  padding-top: rem(12px);
+  padding-bottom: rem(12px);
+}
+
+.groupContent {
+  padding: 0;
+}
+
+.groupPanel {
+  border-top: rem(1px) solid var(--sp-border);
+}
+
+/* Footer */
+.footer {
+  margin-top: rem(40px);
+  padding: rem(16px) 0 rem(32px);
+  text-align: center;
+  color: var(--sp-muted);
+  font-size: rem(12px);
+
+  & a {
+    color: var(--sp-muted);
+  }
+
+  & p {
+    color: var(--sp-muted) !important;
+  }
+}
