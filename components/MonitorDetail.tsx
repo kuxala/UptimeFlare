@@ -1,6 +1,5 @@
 import { Tooltip } from '@mantine/core'
 import { MonitorState, MonitorTarget } from '@/types/config'
-import DetailChart from './DetailChart'
 import DetailBar from './DetailBar'
 import { maintenances } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
@@ -69,11 +68,6 @@ export default function MonitorDetail({
       </div>
 
       <DetailBar monitor={monitor} state={state} />
-      {!monitor.hideLatencyChart && (
-        <div className={classes.chart}>
-          <DetailChart monitor={monitor} state={state} />
-        </div>
-      )}
     </>
   )
 }
