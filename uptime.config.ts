@@ -8,7 +8,7 @@ const pageConfig: PageConfig = {
     { link: 'https://militaryspend.org/about', label: 'About' },
   ],
   group: {
-    'Site & data': ['homepage', 'data_page', 'api_conflict', 'api_aircraft'],
+    'Site & data': ['homepage', 'data_page'],
     'US–Iran war pages': [
       'us_iran_war',
       'iran_ceasefire',
@@ -16,6 +16,7 @@ const pageConfig: PageConfig = {
       'us_iran_news',
       'iran_timeline',
     ],
+    'Daily updaters': ['updater_ukraine', 'updater_iran'],
   },
 }
 
@@ -45,34 +46,6 @@ const workerConfig: WorkerConfig = {
       statusPageLink: 'https://militaryspend.org/data',
       expectedCodes: [200],
       timeout: 10000,
-      headers: {
-        'User-Agent': 'UptimeFlare',
-      },
-    },
-    {
-      id: 'api_conflict',
-      name: 'Conflict API',
-      method: 'GET',
-      target: 'https://militaryspend.org/api/conflict',
-      // API returns 200 with an `error` field when upstream fails
-      responseForbiddenKeyword: '"error":',
-      statusPageLink: 'https://militaryspend.org/api/conflict',
-      expectedCodes: [200],
-      timeout: 20000,
-      headers: {
-        'User-Agent': 'UptimeFlare',
-      },
-    },
-    {
-      id: 'api_aircraft',
-      name: 'Aircraft API',
-      method: 'GET',
-      target: 'https://militaryspend.org/api/aircraft',
-      // API returns 200 with an `error` field when upstream fails
-      responseForbiddenKeyword: '"error":',
-      statusPageLink: 'https://militaryspend.org/api/aircraft',
-      expectedCodes: [200],
-      timeout: 20000,
       headers: {
         'User-Agent': 'UptimeFlare',
       },
@@ -146,6 +119,31 @@ const workerConfig: WorkerConfig = {
       headers: {
         'User-Agent': 'UptimeFlare',
       },
+    },
+    {
+      id: 'updater_ukraine',
+      name: 'Ukraine daily feed',
+      method: 'GET',
+      target: 'https://militaryspend.org/api/freshness',
+      tooltip: 'Fails when the daily Ukraine loss feed is older than ~2 days',
+      // /api/freshness emits this token only when the updater is late
+      responseForbiddenKeyword: 'STALE_UKRAINE_FEED',
+      responseKeyword: '"ukraine_feed"',
+      expectedCodes: [200],
+      timeout: 10000,
+      headers: { 'User-Agent': 'UptimeFlare' },
+    },
+    {
+      id: 'updater_iran',
+      name: 'Iran daily update',
+      method: 'GET',
+      target: 'https://militaryspend.org/api/freshness',
+      tooltip: 'Fails when the daily Iran/Ukraine content update has not run for 30h',
+      responseForbiddenKeyword: 'STALE_IRAN_DAILY',
+      responseKeyword: '"iran_daily"',
+      expectedCodes: [200],
+      timeout: 10000,
+      headers: { 'User-Agent': 'UptimeFlare' },
     },
   ],
   // notification: { ... } intentionally unset (see uptime.config.full.ts for options)
